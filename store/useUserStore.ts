@@ -7,5 +7,5 @@ interface UserStore {
 
 export const useUserStore = create<UserStore>((set) => ({
   isAdmin: false,
-  setIsAdmin: (value) => set({ isAdmin: true }),
+  setIsAdmin: (value) => set({ isAdmin: value }),
 }));

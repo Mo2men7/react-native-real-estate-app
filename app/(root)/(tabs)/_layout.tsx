@@ -1,28 +1,10 @@
-// import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
-
-// export default function TabLayout() {
-//   return (
-//     <NativeTabs>
-//       <NativeTabs.Trigger name="index">
-//         <Label>Home</Label>
-//         <Icon sf="house.fill" drawable="custom_android_drawable" />
-//       </NativeTabs.Trigger>
-//       <NativeTabs.Trigger name="settings">
-//         <Icon sf="gear" drawable="custom_settings_drawable" />
-//         <Label>Settings</Label>
-//       </NativeTabs.Trigger>
-//       <NativeTabs.Trigger name="profile">
-//         <Icon sf="person" drawable="custom_profile_drawable" />
-//         <Label>Profile</Label>
-//       </NativeTabs.Trigger>
-//     </NativeTabs>
-//   );
-// }
-
+import { useUserStore } from "@/store/useUserStore";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
+import { Platform } from "react-native";
 
-export default function TabLayout() {
+function AndroidTabs({ isAdmin }: { isAdmin: boolean }) {
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
@@ -36,11 +18,33 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="settings"
+        name="search"
         options={{
-          title: "Settings",
+          title: "Search",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings" size={size} color={color} />
+            <Ionicons name="search" size={size} color={color} />
+          ),
+        }}
+      />
+
+      {isAdmin && (
+        <Tabs.Screen
+          name="create"
+          options={{
+            title: "Add Property",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="add-circle" size={size} color={color} />
+            ),
+          }}
+        />
+      )}
+
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: "Saved",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="heart" size={size} color={color} />
           ),
         }}
       />
@@ -55,5 +59,48 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
+  );
+}
+
+function IOSTabs({ isAdmin }: { isAdmin: boolean }) {
+  return (
+    <NativeTabs>
+      <NativeTabs.Trigger name="index">
+        <Label>Home</Label>
+        <Icon sf="house.fill" drawable="custom_android_drawable" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="search">
+        <Icon sf="magnifyingglass" drawable="custom_search_drawable" />
+        <Label>Search</Label>
+      </NativeTabs.Trigger>
+
+      {isAdmin && (
+        <NativeTabs.Trigger name="create">
+          <Icon sf="plus.circle" drawable="custom_search_drawable" />
+          <Label>Add Property</Label>
+        </NativeTabs.Trigger>
+      )}
+
+      <NativeTabs.Trigger name="saved">
+        <Icon sf="heart" drawable="custom_settings_drawable" />
+        <Label>Saved</Label>
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="profile">
+        <Icon sf="person" drawable="custom_profile_drawable" />
+        <Label>Profile</Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  );
+}
+
+export default function TabLayout() {
+  const isAdmin = useUserStore((state) => state.isAdmin);
+
+  return Platform.OS === "ios" ? (
+    <IOSTabs isAdmin={isAdmin} />
+  ) : (
+    <AndroidTabs isAdmin={isAdmin} />
   );
 }
