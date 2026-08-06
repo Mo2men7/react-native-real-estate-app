@@ -85,7 +85,7 @@ export default function SignIn() {
     }
   };
 
-  if (signIn.status === "needs_client_trust") {
+  if (signIn?.status === "needs_client_trust") {
     return (
       <View className="flex-1 justify-center px-6 py-12">
         <Image
