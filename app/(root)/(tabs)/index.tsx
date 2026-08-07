@@ -50,7 +50,7 @@ export default function Home() {
   );
 
   return (
-    <SafeAreaView className="bg-white">
+    <SafeAreaView className="bg-gray-50">
       <FlatList
         data={recommended}
         keyExtractor={(item) => item.id}
