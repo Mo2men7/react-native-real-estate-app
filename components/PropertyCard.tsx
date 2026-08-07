@@ -34,7 +34,11 @@ export default function PropertyCard({
       onPress={() => router.push(`/(root)/property/${property.id}`)}
     >
       <Image
-        source={{ uri: property.images[0] }}
+        source={
+          property.images[0].length > 0
+            ? { uri: property.images[0] }
+            : require("@/assets/images/logo.png")
+        }
         className="size-28"
         resizeMode="cover"
       />
