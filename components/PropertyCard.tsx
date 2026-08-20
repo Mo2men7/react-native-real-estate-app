@@ -60,7 +60,7 @@ export default function PropertyCard({
           </View>
         </View>
 
-        <View className="flex-row items-center justify-between">
+        <View className="flex-row items-center justify-between gap-3">
           <Text className="text-blue-600 font-bold text-sm">
             {formatPrice(property.price)}
           </Text>
