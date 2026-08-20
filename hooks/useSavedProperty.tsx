@@ -15,7 +15,7 @@ export function useSavedProperty(propertyId: string, onUnsave?: () => void) {
     const { data } = await authSupabase
       .from("saved_properties")
       .select("*")
-      .eq("user_id", userId)
+      .eq("user_clerk_id", userId)
       .eq("property_id", propertyId)
       .single();
 
@@ -34,7 +34,7 @@ export function useSavedProperty(propertyId: string, onUnsave?: () => void) {
       await authSupabase
         .from("saved_properties")
         .delete()
-        .eq("user_id", userId)
+        .eq("user_clerk_id", userId)
         .eq("property_id", propertyId);
       setIsSaved(false);
       onUnsave?.();

@@ -1,3 +1,4 @@
+import { useSavedProperty } from "@/hooks/useSavedProperty";
 import { formatPrice } from "@/lib/utils";
 import { Property } from "@/types";
 import { Ionicons } from "@expo/vector-icons";
@@ -18,7 +19,11 @@ export default function PropertyCard({
 }: Props) {
   const router = useRouter();
 
-  const isSaved = true;
+  // const isSaved = true;
+  const { isSaved, saveLoading, toggleSave } = useSavedProperty(
+    property.id,
+    onUnsave,
+  );
 
   return (
     <TouchableOpacity
@@ -89,7 +94,11 @@ export default function PropertyCard({
         </View>
       </View>
 
-      <TouchableOpacity className="w-10 items-center pt-3">
+      <TouchableOpacity
+        onPress={toggleSave}
+        disabled={saveLoading}
+        className="w-10 items-center pt-3"
+      >
         <Ionicons
           name={isSaved ? "heart" : "heart-outline"}
           size={18}
